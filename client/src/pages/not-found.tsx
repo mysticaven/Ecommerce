@@ -1,21 +1,25 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { Home } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+    <div className="min-h-screen w-full flex items-center justify-center">
+      <div className="text-center max-w-md px-4">
+        <div className="bg-white/70 dark:bg-gray-900/60 backdrop-blur-md border border-white/20 dark:border-gray-700/30 rounded-lg p-8">
+          <h1 className="font-heading font-bold text-6xl text-primary mb-4">404</h1>
+          <h2 className="font-heading font-bold text-2xl mb-2">Page Not Found</h2>
+          <p className="text-muted-foreground mb-6">
+            The page you're looking for doesn't exist or has been moved.
           </p>
-        </CardContent>
-      </Card>
+          <Link href="/">
+            <Button className="gap-2" data-testid="button-home">
+              <Home className="w-4 h-4" />
+              Go Home
+            </Button>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
