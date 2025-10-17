@@ -31,7 +31,28 @@ export default function CategoryPage() {
     (p) => p.categoryId === category?.id
   );
 
-  const sortedProducts = [...categoryProducts].sort((a, b) => {
+  // Filter products by price range
+  const filteredProducts = categoryProducts.filter((product) => {
+    if (priceRange.length === 0) return true;
+    
+    const price = parseFloat(product.price);
+    return priceRange.some((range) => {
+      switch (range) {
+        case "0-50":
+          return price < 50;
+        case "50-100":
+          return price >= 50 && price < 100;
+        case "100-300":
+          return price >= 100 && price < 300;
+        case "300+":
+          return price >= 300;
+        default:
+          return true;
+      }
+    });
+  });
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (sortBy) {
       case "price-low":
         return parseFloat(a.price) - parseFloat(b.price);
@@ -123,7 +144,7 @@ export default function CategoryPage() {
       {/* Category Banner */}
       <div className="relative h-48 md:h-64 overflow-hidden">
         <img
-          src={category.image}
+          src={category.image || ''}
           alt={category.name}
           className="w-full h-full object-cover"
         />
@@ -134,7 +155,7 @@ export default function CategoryPage() {
                 {category.name}
               </h1>
               <p className="text-white/90 mt-2">
-                {categoryProducts.length} products
+                {sortedProducts.length} products
               </p>
             </div>
           </div>
@@ -169,14 +190,14 @@ export default function CategoryPage() {
 
           {/* Sort */}
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-48" data-testid="select-sort">
+            <SelectTrigger className="w-48" data-testid="select-sort-trigger">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="featured">Featured</SelectItem>
-              <SelectItem value="price-low">Price: Low to High</SelectItem>
-              <SelectItem value="price-high">Price: High to Low</SelectItem>
-              <SelectItem value="rating">Customer Rating</SelectItem>
+            <SelectContent data-testid="select-sort-content">
+              <SelectItem value="featured" data-testid="select-sort-featured">Featured</SelectItem>
+              <SelectItem value="price-low" data-testid="select-sort-price-low">Price: Low to High</SelectItem>
+              <SelectItem value="price-high" data-testid="select-sort-price-high">Price: High to Low</SelectItem>
+              <SelectItem value="rating" data-testid="select-sort-rating">Customer Rating</SelectItem>
             </SelectContent>
           </Select>
         </div>

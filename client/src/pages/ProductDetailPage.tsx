@@ -211,8 +211,8 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Tabs */}
-        <Tabs defaultValue="description" className="mb-12">
-          <TabsList className="bg-white/70 dark:bg-gray-900/60 backdrop-blur-md border border-white/20 dark:border-gray-700/30">
+        <Tabs defaultValue="description" className="mb-12" data-testid="tabs-product-info">
+          <TabsList className="bg-white/70 dark:bg-gray-900/60 backdrop-blur-md border border-white/20 dark:border-gray-700/30" data-testid="tabs-list">
             <TabsTrigger value="description" data-testid="tab-description">Description</TabsTrigger>
             <TabsTrigger value="specifications" data-testid="tab-specifications">Specifications</TabsTrigger>
             <TabsTrigger value="reviews" data-testid="tab-reviews">Reviews ({productReviews.length})</TabsTrigger>

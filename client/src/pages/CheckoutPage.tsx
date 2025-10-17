@@ -74,6 +74,7 @@ export default function CheckoutPage() {
                         ? "bg-primary border-primary text-primary-foreground"
                         : "border-gray-300 text-gray-400"
                     }`}
+                    data-testid={`step-indicator-${step.number}`}
                   >
                     {currentStep > step.number ? (
                       <Check className="w-5 h-5" />
@@ -85,6 +86,7 @@ export default function CheckoutPage() {
                     className={`hidden sm:inline font-medium ${
                       currentStep >= step.number ? "text-foreground" : "text-muted-foreground"
                     }`}
+                    data-testid={`text-step-${step.number}`}
                   >
                     {step.title}
                   </span>
@@ -94,6 +96,7 @@ export default function CheckoutPage() {
                     className={`w-16 h-0.5 mx-4 ${
                       currentStep > step.number ? "bg-primary" : "bg-gray-300"
                     }`}
+                    data-testid={`step-connector-${idx}`}
                   />
                 )}
               </div>

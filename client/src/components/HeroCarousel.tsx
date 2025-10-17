@@ -75,6 +75,7 @@ export function HeroCarousel() {
         size="icon"
         className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 dark:bg-gray-900/40 backdrop-blur-sm hover:bg-white/30 dark:hover:bg-gray-900/60 text-white opacity-0 group-hover:opacity-100 transition-opacity"
         onClick={goToPrevious}
+        aria-label="Previous slide"
         data-testid="button-hero-prev"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -84,6 +85,7 @@ export function HeroCarousel() {
         size="icon"
         className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 dark:bg-gray-900/40 backdrop-blur-sm hover:bg-white/30 dark:hover:bg-gray-900/60 text-white opacity-0 group-hover:opacity-100 transition-opacity"
         onClick={goToNext}
+        aria-label="Next slide"
         data-testid="button-hero-next"
       >
         <ChevronRight className="w-6 h-6" />

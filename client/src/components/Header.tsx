@@ -76,9 +76,10 @@ export function Header() {
               <DropdownMenuContent 
                 align="end" 
                 className="w-56 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-white/20 dark:border-gray-700/30"
+                data-testid="dropdown-categories-content"
               >
                 {categories.map((category) => (
-                  <DropdownMenuItem key={category.id} asChild>
+                  <DropdownMenuItem key={category.id} asChild data-testid={`dropdown-category-item-${category.slug}`}>
                     <Link href={`/category/${category.slug}`}>
                       <a className="w-full" data-testid={`link-category-${category.slug}`}>
                         {category.name}
